@@ -15,7 +15,7 @@ manager: srikrg
 
 ## SYNOPSIS
 
-Stops further processing of an apply file version policy job that is in progress for a SharePoint Embedded (SPE) container type. SharePoint Advanced Management license or Copilot license is required to run this cmdlet.
+Stops further processing of an apply file version policy job that is in progress for a SharePoint Embedded (SPE) container type.
 
 > [!NOTE]
 > This feature is currently in preview and may not be available in your tenant.
@@ -29,6 +29,10 @@ Remove-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <Guid> [-Wha
 ## DESCRIPTION
 
 Stops further processing of an apply file version policy job that is in progress for the specified SharePoint Embedded (SPE) container type.
+
+This cmdlet applies only to supported first-party SharePoint Embedded container types. Third-party container types aren't supported.
+
+A SharePoint Advanced Management or Microsoft 365 Copilot license isn't required to run this SPE cmdlet.
 
 > [!NOTE]
 > - If the job was queued by using `New-SPOContainerTenantApplyFileVersionPolicyJob` with the `TrimVersions` parameter, this stops creating new sub-jobs that trim versions for containers. This does not affect versions that were already permanently deleted while the job was running.
@@ -108,7 +112,3 @@ This cmdlet supports the common parameters: `-Debug`, `-ErrorAction`, `-ErrorVar
 [New-SPOContainerTenantApplyFileVersionPolicyJob](New-SPOContainerTenantApplyFileVersionPolicyJob.md)
 
 [Get-SPOContainerTenantApplyFileVersionPolicyJobProgress](Get-SPOContainerTenantApplyFileVersionPolicyJobProgress.md)
-
-[SharePoint Advanced Management](/sharepoint/sharepoint-advanced-management-licensing)
-
-[Microsoft 365 Copilot](/microsoft-365/copilot/microsoft-365-copilot-licensing)

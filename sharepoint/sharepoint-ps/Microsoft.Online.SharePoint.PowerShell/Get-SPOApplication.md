@@ -51,7 +51,7 @@ Example 2 provides details about the application corresponding to the owning app
 ### Example 3
 
 ```powershell
-Get-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -ApplicationId 12345678-1234-1234-abcd-abcdefghijkl
+Get-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -ApplicationId 11111111-2222-3333-4444-555555555555
 ```
 
 Example 3 enumerates app-only permissions of the guest application specified in `ApplicationId`.

@@ -15,7 +15,7 @@ manager: srikrg
 
 ## SYNOPSIS
 
-Gets the status for an apply file version policy job for a SharePoint Embedded (SPE) container type. SharePoint Advanced Management license or Copilot license is required to run this cmdlet.
+Gets the status for an apply file version policy job for a SharePoint Embedded (SPE) container type.
 
 > [!NOTE]
 > This feature is currently in preview and may not be available in your tenant.
@@ -29,6 +29,10 @@ Get-SPOContainerTenantApplyFileVersionPolicyJobProgress -ContainerTypeId <Guid> 
 ## DESCRIPTION
 
 Gets the status for an apply file version policy job that was queued for the specified SharePoint Embedded (SPE) container type.
+
+This cmdlet applies only to supported first-party SharePoint Embedded container types. Third-party container types aren't supported.
+
+A SharePoint Advanced Management or Microsoft 365 Copilot license isn't required to run this SPE cmdlet.
 
 ## EXAMPLES
 
@@ -73,7 +77,3 @@ This cmdlet supports the common parameters: `-Debug`, `-ErrorAction`, `-ErrorVar
 [New-SPOContainerTenantApplyFileVersionPolicyJob](New-SPOContainerTenantApplyFileVersionPolicyJob.md)
 
 [Remove-SPOContainerTenantApplyFileVersionPolicyJob](Remove-SPOContainerTenantApplyFileVersionPolicyJob.md)
-
-[SharePoint Advanced Management](/sharepoint/sharepoint-advanced-management-licensing)
-
-[Microsoft 365 Copilot](/microsoft-365/copilot/microsoft-365-copilot-licensing)

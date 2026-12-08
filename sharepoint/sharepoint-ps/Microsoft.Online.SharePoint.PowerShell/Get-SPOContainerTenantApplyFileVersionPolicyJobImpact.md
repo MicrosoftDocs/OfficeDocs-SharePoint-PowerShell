@@ -15,7 +15,7 @@ manager: srikrg
 
 ## SYNOPSIS
 
-Estimates how many versions would be trimmed and how much storage would be freed if a trimming job were run with the given version policy for a SharePoint Embedded (SPE) container type. SharePoint Advanced Management license or Copilot license is required to run this cmdlet.
+Estimates how many versions would be trimmed and how much storage would be freed if a trimming job were run with the given version policy for a SharePoint Embedded (SPE) container type.
 
 > [!NOTE]
 > This feature is currently in preview and may not be available in your tenant.
@@ -31,6 +31,10 @@ Get-SPOContainerTenantApplyFileVersionPolicyJobImpact -ContainerTypeId <Guid>
 
 Queries the version dataset collected by a previously completed `New-SPOContainerTenantApplyFileVersionPolicyJob -CollectVersionData` job for the specified SharePoint Embedded (SPE) container type, and returns an estimated impact object showing how many versions would be trimmed and how much storage would be freed if a trimming job were run with the given version policy.
 
+This cmdlet applies only to supported first-party SharePoint Embedded container types. Third-party container types aren't supported.
+
+A SharePoint Advanced Management or Microsoft 365 Copilot license isn't required to run this SPE cmdlet.
+
 > [!NOTE]
 > - A completed job that was started with `-CollectVersionData` for the same container type is required before running this cmdlet. Use `Get-SPOContainerTenantApplyFileVersionPolicyJobProgress` to confirm the job has completed.
 > - The estimate is based on a snapshot collected during the job and may not reflect changes made to the container type after the job ran.
@@ -40,11 +44,12 @@ Queries the version dataset collected by a previously completed `New-SPOContaine
 
 ### Example 1
 ```powershell
-$policy = Get-SPOTenantVersionPolicy | Get-SPOVersionPolicyWithChanges -MajorVersionLimit 50
+$app = Get-SPOApplication -OwningApplicationId a187e399-0c36-4b98-8f04-1edc167a0996
+$policy = Get-SPOVersionPolicyWithChanges -VersionPolicy $app.VersionPolicy -EnableAutoExpirationVersionTrim $false -MajorVersionLimit 50
 Get-SPOContainerTenantApplyFileVersionPolicyJobImpact -ContainerTypeId <ContainerTypeId> -VersionPolicy $policy
 ```
 
-Estimates the impact of a trimming job run with a modified policy that limits to 50 major versions for the specified container type.
+Estimates the impact of a manual Microsoft Loop policy with a limit of 50 major versions, retaining the application's expiration period. Replace `<ContainerTypeId>` with the registered Loop container-type GUID in the connected tenant. Constructing and estimating this candidate doesn't save or apply it.
 
 ## PARAMETERS
 
@@ -64,7 +69,7 @@ Accept wildcard characters: False
 ```
 
 ### -VersionPolicy
-The version policy to evaluate. Use `Get-SPOTenantVersionPolicy` and `Get-SPOVersionPolicyWithChanges` to build this value.
+The version policy to evaluate. Read the target application's `VersionPolicy` property with `Get-SPOApplication -OwningApplicationId`. This property is an `SPOFileVersionPolicySettings` object and can be passed directly, or used with `Get-SPOVersionPolicyWithChanges` to construct a modified candidate. Don't supply a policy containing file-type override entries; these aren't supported for SPE.
 
 ```yaml
 Type: SPOFileVersionPolicySettings
@@ -97,10 +102,6 @@ This cmdlet supports the common parameters: `-Debug`, `-ErrorAction`, `-ErrorVar
 
 [Get-SPOContainerTenantApplyFileVersionPolicyJobProgress](Get-SPOContainerTenantApplyFileVersionPolicyJobProgress.md)
 
-[Get-SPOTenantVersionPolicy](Get-SPOTenantVersionPolicy.md)
+[Get-SPOApplication](Get-SPOApplication.md)
 
 [Get-SPOVersionPolicyWithChanges](Get-SPOVersionPolicyWithChanges.md)
-
-[SharePoint Advanced Management](/sharepoint/sharepoint-advanced-management-licensing)
-
-[Microsoft 365 Copilot](/microsoft-365/copilot/microsoft-365-copilot-licensing)

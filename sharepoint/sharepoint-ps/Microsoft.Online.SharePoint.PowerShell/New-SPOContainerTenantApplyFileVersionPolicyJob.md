@@ -15,7 +15,7 @@ manager: srikrg
 
 ## SYNOPSIS
 
-Queues a job to apply a file version policy across all containers of a SharePoint Embedded (SPE) container type. SharePoint Advanced Management license or Copilot license is required to run this cmdlet.
+Queues a job to apply a file version policy across all containers of a SharePoint Embedded (SPE) container type.
 
 > [!NOTE]
 > This feature is currently in preview and may not be available in your tenant.
@@ -36,7 +36,7 @@ New-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <Guid> [-TrimVe
 
 ### CollectData
 ```
-New-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <Guid> [-CollectVersionData]
+New-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <Guid> -CollectVersionData
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -44,9 +44,13 @@ New-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <Guid> [-Collec
 
 Queues a job to apply a file version policy across all containers that belong to the specified SharePoint Embedded (SPE) container type. The job trims existing file versions and/or sets version policy for existing containers based on the version policy supplied for the container type.
 
+This cmdlet applies only to supported first-party SharePoint Embedded container types. Third-party container types aren't supported.
+
+A SharePoint Advanced Management or Microsoft 365 Copilot license isn't required to run this SPE cmdlet.
+
 > [!NOTE]
 > - Versions deleted using this cmdlet will be permanently deleted and cannot be recovered from the recycle bin.
-> - Only one job is allowed per container type.
+> - Only one SPE container-type version-policy job can be active per tenant at a time, even when requests target different container types.
 > - Use `-CollectVersionData` first and wait for the job to complete before running `Get-SPOContainerTenantApplyFileVersionPolicyJobImpact` to estimate the impact of a policy without deleting any versions.
 
 ## EXAMPLES
@@ -81,11 +85,12 @@ Example 4 starts a job to collect version data across all containers of the spec
 
 ### Example 5
 ```powershell
-$policy = Get-SPOTenantVersionPolicy | Get-SPOVersionPolicyWithChanges -MajorVersionLimit 100
+$app = Get-SPOApplication -OwningApplicationId a187e399-0c36-4b98-8f04-1edc167a0996
+$policy = Get-SPOVersionPolicyWithChanges -VersionPolicy $app.VersionPolicy -EnableAutoExpirationVersionTrim $false -MajorVersionLimit 100
 New-SPOContainerTenantApplyFileVersionPolicyJob -ContainerTypeId <ContainerTypeId> -TrimVersions -VersionPolicy $policy
 ```
 
-Example 5 builds a version policy that limits to 100 major versions locally, then starts a trim job that applies that policy to the specified container type.
+Example 5 reads the Microsoft Loop application's version policy and builds a manual candidate with a limit of 100 major versions, retaining the application's expiration period. Replace `<ContainerTypeId>` with the registered Loop container-type GUID in the connected tenant. The final command saves and applies the candidate policy and requests trimming.
 
 ## PARAMETERS
 
@@ -105,7 +110,7 @@ Accept wildcard characters: False
 ```
 
 ### -Confirm
-Prompts you for confirmation before running the cmdlet.
+Prompts for confirmation when the request includes `-TrimVersions`. Collection and apply-only requests don't prompt, even when `-Confirm` is specified.
 
 ```yaml
 Type: SwitchParameter
@@ -167,7 +172,7 @@ Accept wildcard characters: False
 ### -VersionPolicy
 The version policy to apply to the container type before starting the job. When specified, the container-type version policy is updated and propagated to its containers. Optionally combine with `-TrimVersions` to also trim existing versions.
 
-Use `Get-SPOTenantVersionPolicy` and `Get-SPOVersionPolicyWithChanges` to build this value.
+Read the target application's `VersionPolicy` property with `Get-SPOApplication -OwningApplicationId`. This property is an `SPOFileVersionPolicySettings` object and can be passed directly, or used with `Get-SPOVersionPolicyWithChanges` to construct a modified candidate. Don't supply a policy containing file-type override entries; these aren't supported for SPE.
 
 ```yaml
 Type: SPOFileVersionPolicySettings
@@ -182,8 +187,11 @@ Accept wildcard characters: False
 ```
 
 ### -WhatIf
-Shows what would happen if the cmdlet runs.
-The cmdlet is not run.
+When the request includes `-TrimVersions`, shows the proposed action without submitting the request.
+
+Collection and apply-only requests can execute even when `-WhatIf` is specified. Don't use `-WhatIf` as a dry run for `-CollectVersionData`, `-SetVersionPolicy`, or `-VersionPolicy` requests that omit `-TrimVersions`.
+
+To estimate version deletions without trimming, complete a `-CollectVersionData` job, then use `Get-SPOContainerTenantApplyFileVersionPolicyJobImpact`.
 
 ```yaml
 Type: SwitchParameter
@@ -217,10 +225,6 @@ This cmdlet supports the common parameters: `-Debug`, `-ErrorAction`, `-ErrorVar
 
 [Remove-SPOContainerTenantApplyFileVersionPolicyJob](Remove-SPOContainerTenantApplyFileVersionPolicyJob.md)
 
-[Get-SPOTenantVersionPolicy](Get-SPOTenantVersionPolicy.md)
+[Get-SPOApplication](Get-SPOApplication.md)
 
 [Get-SPOVersionPolicyWithChanges](Get-SPOVersionPolicyWithChanges.md)
-
-[SharePoint Advanced Management](/sharepoint/sharepoint-advanced-management-licensing)
-
-[Microsoft 365 Copilot](/microsoft-365/copilot/microsoft-365-copilot-licensing)

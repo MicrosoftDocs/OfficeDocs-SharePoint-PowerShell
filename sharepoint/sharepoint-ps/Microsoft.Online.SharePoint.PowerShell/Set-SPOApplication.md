@@ -42,7 +42,7 @@ To invite people outside your organization, please make sure [Microsoft Entra B2
 ### Example 1
 
 ```powershell
-Set-SPOApplication -OwningApplicationId 423poi45-jikl-9bnm-b302-1234ghy56789 -OverrideTenantSharingCapability $false
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -OverrideTenantSharingCapability $false
 ```
 
 This example disables the override sharing capability, aligning this SharePoint Embedded application's sharing settings with sharing capability of the SharePoint Online.
@@ -50,7 +50,7 @@ This example disables the override sharing capability, aligning this SharePoint 
 ### Example 2
 
 ```powershell
-Set-SPOApplication -OwningApplicationId 423poi45-jikl-9bnm-b302-1234ghy56789 -OverrideTenantSharingCapability $true -SharingCapability Disabled
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -OverrideTenantSharingCapability $true -SharingCapability Disabled
 ```
 
 This example enables the override, restricting file sharing within the SharePoint Embedded application to internal company users only, regardless of the broader SharePoint Online tenant settings.
@@ -59,28 +59,28 @@ This example enables the override, restricting file sharing within the SharePoin
 
 ```powershell
 Set-SPOTenant -EnableAzureADB2BIntegration $true
-Set-SPOApplication -OwningApplicationId 423poi45-jikl-9bnm-b302-1234ghy56789 -OverrideTenantSharingCapability $true -SharingCapability ExternalUserandGuestSharing
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -OverrideTenantSharingCapability $true -SharingCapability ExternalUserandGuestSharing
 ```
 This example demonstrates how to enable file sharing within the SharePoint Embedded application for external users. Note that B2B integration must be enabled to allow guest invitations to SharePoint Embedded apps.
 
 ### Example 4
 
 ```powershell
-Set-SPOApplication -OwningApplicationId 423poi45 -ItemMajorVersionLimit 1000
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -ItemMajorVersionLimit 1000
 ```
 This example sets the ItemMajorVersionLimit to 1000.
 
 ### Example 5
 
 ```powershell
-Set-SPOApplication -OwningApplicationId 423poi45 -EnableAutoExpirationVersionTrim $true
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -EnableAutoExpirationVersionTrim $true
 ```
 This example enables automatic version history trimming for the application's containers. When automatic trimming is enabled, `ExpireVersionsAfterDays` and `ItemMajorVersionLimit` are managed automatically and cannot be set at the same time.
 
 ### Example 6
 
 ```powershell
-Set-SPOApplication -OwningApplicationId 423poi45 -EnableAutoExpirationVersionTrim $false -ItemMajorVersionLimit 500 -ExpireVersionsAfterDays 180
+Set-SPOApplication -OwningApplicationId 2ce03211-353e-45d7-b487-8ac6981332cf -EnableAutoExpirationVersionTrim $false -ItemMajorVersionLimit 500 -ExpireVersionsAfterDays 180
 ```
 This example disables automatic trimming and sets a manual version policy. When `EnableAutoExpirationVersionTrim` is `$false`, both `ItemMajorVersionLimit` and `ExpireVersionsAfterDays` must be specified.
 ## PARAMETERS
