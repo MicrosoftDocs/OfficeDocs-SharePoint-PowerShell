@@ -5,8 +5,8 @@ online version: https://learn.microsoft.com/powershell/module/microsoft.online.s
 applicable: SharePoint Online
 title: Get-SPORestrictedAccessForSitesInsights
 schema: 2.0.0
-author: ishwarit
-ms.author: itambakhe
+author: abisuresh
+ms.author: abisuresh
 ms.reviewer:
 manager:
 ---
@@ -306,7 +306,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## RELATED LINKS
 
-[Access denied report for SharePoint policies (preview)](/sharepoint/access-denied-report-for-sharepoint-policies)
+[Access denied report for SharePoint policies (preview) - SharePoint in Microsoft 365 | Microsoft Learn](https://learn.microsoft.com/en-us/sharepoint/access-denied-report-for-sharepoint-policies)
 
 [Getting started with SharePoint Online Management Shell](/powershell/sharepoint/sharepoint-online/connect-sharepoint-online)
 
