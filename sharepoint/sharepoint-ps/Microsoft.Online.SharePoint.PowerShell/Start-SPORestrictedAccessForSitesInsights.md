@@ -5,8 +5,8 @@ online version: https://learn.microsoft.com/powershell/module/microsoft.online.s
 applicable: SharePoint Online
 title: Start-SPORestrictedAccessForSitesInsights
 schema: 2.0.0
-author: ishwarit
-ms.author: itambakhe
+author: abisuresh
+ms.author: abisuresh
 ms.reviewer:
 manager:
 ---
@@ -15,7 +15,7 @@ manager:
 
 ## SYNOPSIS
 
-This cmdlet starts the generation of a new restricted access control insights report based on data from the previous 28 days.
+This cmdlet starts the generation of access denied reports for supported SharePoint and OneDrive policies, including restricted access control (RAC). It also supports generating separate reports about sites protected by RAC.
 
 ## SYNTAX
 
@@ -26,7 +26,20 @@ Start-SPORestrictedAccessForSitesInsights [-RACProtectedSites] [-ActionsBlockedB
 
 ## DESCRIPTION
 
+### RAC-protected sites
+
  This cmdlet enables administrator to trigger the build of a new restricted access control insights report for the data from last 28 days.
+
+### Access denied reports
+
+Use `-ActionsBlockedByPolicy` to generate an access denied report covering all supported SharePoint and OneDrive policies. To generate a report for a single policy, use `-PolicyName` together with `-ActionsBlockedByPolicy`. If `-PolicyName` is omitted, the report includes all supported policies.
+
+Policy name matching is case-insensitive. Avoid leading or trailing spaces in the value passed to `-PolicyName`.
+
+Access denied reports cover the previous 28 days. Custom reporting periods aren't supported.
+
+> [!NOTE]
+> Access denied reporting across supported SharePoint and OneDrive policies is in public preview.
 
 ## EXAMPLES
 
@@ -44,7 +57,23 @@ Example 1 generates the restricted access control report which contains insights
 Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy
 ```
 
-Example 2 generates the restricted access control report which contains insights about access denials by the policy.
+Generates an access denied report across all supported SharePoint and OneDrive policies.
+
+### EXAMPLE 3
+
+```powershell
+Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access control"
+```
+
+Generates an access denied report scoped to restricted access control.
+
+### EXAMPLE 4
+
+```powershell
+Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access for OneDrive sites"
+```
+
+Generates an access denied report scoped to restricted access for OneDrive sites.
 
 ## PARAMETERS
 
@@ -52,7 +81,7 @@ Example 2 generates the restricted access control report which contains insights
 
 > Applicable: SharePoint Online
 
-It is an optional parameter, and it specifies the type of report generation to be triggered.
+Generates an access denied report for supported SharePoint and OneDrive policies. By default, the report includes all supported policies. Use `-PolicyName` to generate a report for a single policy.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -106,7 +135,23 @@ Accept wildcard characters: False
 
 > Applicable: SharePoint Online
 
-It is an optional parameter, used together with `-ActionsBlockedByPolicy`, that scopes the report to a single policy.
+Optional. Use with `-ActionsBlockedByPolicy` to generate an access denied report for a single supported policy. Matching is case-insensitive; avoid leading or trailing spaces. If omitted, the report includes all supported policies.
+
+Supported policy display names:
+
+- Restricted access control
+- Unmanaged device
+- Information barrier
+- Restricted domain
+- Restricted access for OneDrive sites
+- IP
+- Authentication context
+- Sensitive by default
+- Block download for Microsoft 365 groups
+- Data loss prevention with device restrictions
+- Block download file type
+- Block access from everyone
+- Data loss prevention
 
 ```yaml
 Type: String
@@ -165,6 +210,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[Access denied report for SharePoint policies (preview)](https://learn.microsoft.com/en-us/sharepoint/access-denied-report-for-sharepoint-policies)
 
 [Getting started with SharePoint Online Management Shell](/powershell/sharepoint/sharepoint-online/connect-sharepoint-online)
 
