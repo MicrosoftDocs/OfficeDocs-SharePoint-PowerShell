@@ -17,6 +17,9 @@ manager:
 
 This cmdlet enables the administrator to check the status of reports, view report results, and download access denied reports for supported SharePoint and OneDrive policies, including restricted access control (RAC). It also provides separate reports about sites protected by RAC.
 
+> [!NOTE]
+> Access denied reporting across supported SharePoint and OneDrive policies is currently in public preview. Availability depends on the feature rollout.
+
 ## SYNTAX
 
 Specify `-ActionsBlockedByPolicy` or `-RACProtectedSites` to select the report type. The report-type selector is required and appears without square brackets in the following usage forms. Parameters in square brackets are optional; additional arguments depend on the operation, as described below.
