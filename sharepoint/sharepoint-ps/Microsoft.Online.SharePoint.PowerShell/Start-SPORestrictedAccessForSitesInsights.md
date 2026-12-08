@@ -5,8 +5,8 @@ online version: https://learn.microsoft.com/powershell/module/microsoft.online.s
 applicable: SharePoint Online
 title: Start-SPORestrictedAccessForSitesInsights
 schema: 2.0.0
-author: ishwarit
-ms.author: itambakhe
+author: abisuresh
+ms.author: abisuresh
 ms.reviewer:
 manager:
 ---
@@ -54,15 +54,15 @@ Example 1 generates the restricted access control report which contains insights
 ### EXAMPLE 2
 
 ```powershell
-Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -Force
+Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy
 ```
 
-Generates an access denied report across all supported SharePoint and OneDrive policies. `-Force` bypasses confirmation prompts.
+Generates an access denied report across all supported SharePoint and OneDrive policies.
 
 ### EXAMPLE 3
 
 ```powershell
-Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access control" -Force
+Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access control"
 ```
 
 Generates an access denied report scoped to restricted access control.
@@ -70,7 +70,7 @@ Generates an access denied report scoped to restricted access control.
 ### EXAMPLE 4
 
 ```powershell
-Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access for OneDrive sites" -Force
+Start-SPORestrictedAccessForSitesInsights -ActionsBlockedByPolicy -PolicyName "Restricted access for OneDrive sites"
 ```
 
 Generates an access denied report scoped to restricted access for OneDrive sites.
