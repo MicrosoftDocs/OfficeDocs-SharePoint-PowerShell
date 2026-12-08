@@ -211,7 +211,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## RELATED LINKS
 
-[Access denied report for SharePoint policies](https://github.com/abiramisuresh/OfficeDocs-SharePoint-PowerShell/blob/7a0b6436ddb3aa28a9f29b64ce3242fd84d9095b/sharepoint/access-denied-report-for-sharepoint-policies)
+[Access denied report for SharePoint policies (preview)](https://learn.microsoft.com/en-us/sharepoint/access-denied-report-for-sharepoint-policies)
 
 [Getting started with SharePoint Online Management Shell](/powershell/sharepoint/sharepoint-online/connect-sharepoint-online)
 
