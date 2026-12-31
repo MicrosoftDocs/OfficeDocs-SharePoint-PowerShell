@@ -36,7 +36,7 @@ This cmdlet starts collecting audit data for reports on sharing and access activ
 ### Example 1
 
 ```powershell
-Start-SPOAuditDataCollectionForActivityInsights -ReportEntity SharingLinks_Anyone
+Start-SPOAuditDataCollectionForActivityInsights -ReportEntity SharingLinksAnyone
 ```
 
 This example will start collecting audit data related to the generation of 'Anyone' sharing links from the moment the cmdlet is executed.
