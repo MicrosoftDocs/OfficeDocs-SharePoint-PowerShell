@@ -35,7 +35,7 @@ This cmdlet stops collecting relevant audit data for reports, based on activites
 ### Example 1
 
 ```powershell
-Stop-SPOAuditDataCollectionForActivityInsights -ReportEntity SharingLinks_Anyone
+Stop-SPOAuditDataCollectionForActivityInsights -ReportEntity SharingLinksAnyone
 ```
 
 This example will stop collecting audit data related to the generation of 'Anyone' sharing links from the moment the cmdlet is executed.

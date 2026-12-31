@@ -33,7 +33,7 @@ SharePoint Administrators can generate reports on activities from the last 28 da
 ### Example 1
 
 ```powershell
-Get-SPOAuditDataCollectionStatusForActivityInsights -ReportEntity SharingLinks_Anyone
+Get-SPOAuditDataCollectionStatusForActivityInsights -ReportEntity SharingLinksAnyone
 ```
 
 This example fetches the current status of audit data collection for the report on sites with most number of "Anyone" sharing links generated in the last 28 days.
